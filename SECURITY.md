@@ -1,7 +1,15 @@
-# Security and privacy reports · 安全反馈
+# Security policy
 
-The first public release is experimental. Test only on a disposable, single-user profile with synthetic content. See [data handling](PRIVACY.md).
+[简体中文](SECURITY.zh-CN.md) · [Home](README.md) · [Documentation](docs/INDEX.md)
 
-For possible disclosure, unauthorized access, or another vulnerability, use the repository's **Security → Report a vulnerability** if available. If private reporting is unavailable, open a public issue requesting a private channel with **no** technical details. Wait for a private channel before sending a minimal reproduction. Never send real profiles, passwords, session IDs, tokens, or databases. There is no guaranteed response time.
+Security reports are welcome for the V0.1.0 SDK and desktop packages. This is an experimental community project with no guaranteed response or maintenance period. Use synthetic data in a disposable local profile. The desktop build has broader access to host state.
 
-涉及越权、泄露或漏洞，请优先选择仓库 Security 下的私密报告。入口尚未开放时，只发一条请求私密联系的空白说明，等待私下沟通。复现请使用虚构数据。
+## Report privately
+
+If journal text appears in the wrong session, recording continues despite a recognized restriction, or you suspect unauthorized access, stop using the affected profile and preserve minimal evidence privately.
+
+1. On GitHub, select **Security → Report a vulnerability** if available.
+2. If the private option is unavailable, open a public issue titled “Private security contact requested” with no reproduction or technical details. Wait for a private channel.
+3. In private, give the affected build, Hermes version, OS, expected boundary, observed impact and the smallest synthetic reproduction. Remove secrets, IDs, machine paths and personal text. Never attach a real journal or profile.
+
+The maintainer can request clarification, reproduce the problem, coordinate a fix and discuss disclosure timing. For ordinary errors use [support](SUPPORT.md). [Data handling](PRIVACY.md)

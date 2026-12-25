@@ -1,13 +1,18 @@
 ---
-name: Bug report / 问题反馈
-about: Use invented examples only / 只用虚构例子
+name: "Bug report"
+about: "Reproduce an issue with synthetic data"
 ---
 
-**Version** (What Shaped Me, Hermes, OS, SDK or desktop)
+Keep personal chats, logs, credentials and databases private. For security concerns follow SECURITY.md.
 
-**Steps** (short synthetic messages, tools and number of different sessions)
+## Build and system
 
-**Expected / observed**
+SDK or desktop, plugin and Hermes versions, operating system
 
-Please remove all personal data, IDs, secrets and file paths. For security issues see SECURITY.md.
-请勿提交真实对话、身份信息、密钥、数据库或个人路径。
+## Steps to reproduce
+
+Invented input, actual tool actions and number of separate sessions
+
+## Expected and actual results
+
+Include only a short redacted description or error code

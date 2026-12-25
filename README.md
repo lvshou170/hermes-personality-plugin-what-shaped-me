@@ -1,64 +1,49 @@
 # What Shaped Me · 来路
 
-**A personality plugin for Hermes Agent** · [简体中文](README.zh-CN.md) · [Privacy](PRIVACY.md) · [Sources](docs/SOURCES.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Documentation](docs/INDEX.md)
 
-**Every change of mind has a story.**
+**A personality plugin for Hermes Agent · V0.1.0**
+
+*Every change of mind has a story.*
 
 “Read something,” you tell Hermes. “You pick the article.”
 
-A few days later, Hermes writes, “I seem to enjoy seeking out articles on my own.” A look back at the journal reveals a small but telling detail. You suggested reading. Hermes chose the article.
+Days later Hermes writes, “I seem to enjoy looking for articles on my own.” The journal shows a detail worth remembering. You suggested reading. Hermes picked the article.
 
-*What Shaped Me* records those choices separately. Across conversations, Hermes can revisit what it read, trace a judgment back to its source, and explain what changed its mind. The original entry stays on the page.
+What Shaped Me records those choices separately. You can follow a judgment back to the version of an essay that prompted it, add a counterexample, and see how the judgment changed without losing the first entry.
 
-**V0.1.0** is the first public release. The project is experimental. Use a disposable local profile with a single user. The six essays, most prompts and scope detection are Chinese-first. This project makes no claims about inner experience or intent.
+## Pick one build
 
-## Try the distinction in a minute
-
-From a source checkout, run `python -IB -X utf8 tools/check.py` using Python 3.11+ with SQLite. This offline demo needs no Hermes account. It prints the initiating context, topic and reading method for five messages and runs 41 regression tests in temporary storage.
-
-| If a reading actually happens after… | Choice of topic | Choice of method |
+| Your Hermes Agent | Download from the [V0.1.0 release](https://github.com/lvshou170/what-shaped-me/releases/tag/V0.1.0) | What you get |
 | --- | --- | --- |
-| “请读《把富士山画小》” — read this title | User specified | User specified |
-| “去读点东西，文章你挑。” — read something of your choice | Open | User specified |
-| “去探索，方向随你” — explore freely | Open | Open |
-| “早啊” — good morning | No direction detected | No direction detected |
-| “继续吧” — continue | Unclear | Unclear |
+| 1.1.1 or later | [SDK setup](docs/INSTALL.md) · `what-shaped-me-V0.1.0-sdk.zip` | Six offline Chinese essays and a revisable journal. Two tools, three hooks, no panel. |
+| 1.0.3 desktop | [Research adapter](docs/DESKTOP.md) · `what-shaped-me-V0.1.0-desktop-1.0.3.zip` | Includes the mood panel, drafts, personal notes and feedback. Requires a separate test profile. |
+| Exploring the code | `what-shaped-me-V0.1.0-source.zip` | Both builds, documentation, demo and tests. |
 
-Labels are evidence about wording. A conversation can qualify without a special invitation. The compatibility field `independent_sessions` counts distinct eligible sessions with matching actions in a method cycle. A method trial also needs support. A recorded suggestion does not reinforce itself. See [the counting rules](docs/BEHAVIOR.md).
+First public release. Windows was tested with the 1.1.1 SDK and the 1.0.3 research host. Other hosts are unverified. Only the SDK directory is intended for catalog review. Use a **single-user test profile**. The essays, most prompts and intent detection are Chinese-first. English documentation includes Chinese prompts for reproduction.
 
-## Install the SDK plugin
+## See the difference
 
-For **Hermes Agent ≥1.1.1**, tested with the official 1.1.1 SDK on Windows. Use a clean test profile. The commands below install the public default branch after publication. To install this exact version, use the command with the full 40-character commit from its GitHub Release. Review the source and any installer warnings before enabling it.
+From the source archive, run `python -IB -X utf8 tools/check.py` in the folder containing this README with Python 3.11+ and SQLite. Five examples and 41 regression tests run in temporary storage. No account or model is needed.
 
-```sh
-hermes plugins install "https://github.com/lvshou170/what-shaped-me#what-shaped-me" --no-enable
-hermes plugins enable what-shaped-me
-```
+| If a reading follows… | Topic | Method |
+| --- | --- | --- |
+| “请读《把富士山画小》” · Read this title | User specified | User specified |
+| “去读点东西，文章你挑。” · You pick the article | Open | User specified |
+| “早啊” · Good morning | No direction detected | No direction detected |
 
-Restart that test session or its gateway. Use a locally bound GUI, TUI or CLI conversation. Messaging, cron, delegated tasks and shared sessions are out of scope. If the tools cannot establish local context, they refuse the call. This is a source installation. A catalog listing requires separate review.
+These are observations about available wording and tool actions. They cannot establish motivation or consciousness. [How the counts work](docs/BEHAVIOR.md)
 
-1. Ask `请调用 what_shaped_me_read 列出篇目，然后打开 way_wave，只说一个你想追问的问题。` A reading may leave a receipt. No external page opens.
-2. To link a thought, ask for a **new read and a journal start in the same turn**. The model should pass the returned `source_ref` in `fields_json`. Only one journal mutation is accepted per turn. A pending result is provisional.
-3. In a later turn, call `what_shaped_me_journal` with `op=list` and then `op=read` for the returned ID. Check `revision` before a `revisit` or `revise`. Use `op=help` and `fields_json='{"about":"start"}'` for exact examples.
+## Start a journal
 
-## What runs
+After [installing the SDK plugin](docs/INSTALL.md), try this in a local chat.
 
-| Entry | Scope |
-| --- | --- |
-| [what-shaped-me/](what-shaped-me/) | Public SDK, two tools and three hooks. Six bundled essays, citations, revisable journal and reading-method evidence. No UI. |
-| [desktop-v1/](desktop-v1/) | Optional source overlay for the **1.0.3** research adapter only. Requires a separate build. See [desktop instructions](docs/DESKTOP.md). |
+> Open `way_wave` with `what_shaped_me_read`. In this same turn, use `what_shaped_me_journal` to start an interest called “What catches the eye?” Cite the returned `source_ref`. Tell me whether the write is pending.
 
-The SDK plugin reads the host's turn text and recent conversation context to classify instructions. It can add a fixed reading suggestion during exploration and store tool-generated text, action receipts and revisions in local SQLite. It makes no direct network requests, launches no shell commands or background jobs, reads no credentials and has no updater or telemetry. Hermes can send tool results and cues to a configured model provider and retain them in its logs. [Read the data policy](PRIVACY.md) before use.
+Let the turn finish. Ask for `list` and `read` in a later turn. [Walk through a counterexample](docs/EXAMPLES.md) · [Tool reference](docs/TOOLS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-## Reproduce the checks
+## Before you use it
 
-Run these from the repository root in an environment with Hermes Agent v1.1.1 and its SDK on the Python path.
+Opening an essay can leave a local receipt. Sessions in one profile share an unencrypted SQLite journal. The SDK sees turn text and conversation context and may offer a fixed reading suggestion. It makes no direct network requests, runs no shell commands or background jobs and uses no credentials, telemetry or self-updater. Hermes may retain tool results and send them to its configured model provider. [Privacy and deletion](PRIVACY.md)
 
-```sh
-python -IB -X utf8 tools/check.py
-python -B -X utf8 tests/test_sdk.py
-hermes plugins manifest ./what-shaped-me --check
-hermes plugins validate ./what-shaped-me --require-sdk --install-deps
-```
-
-The SDK tests use TestHost with synthetic turns. They exercise the registration and journal workflow without a paid model. A live chat with a provider and a public catalog install remain unverified. [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Project notice](NOTICE.md)
+[Sources](docs/SOURCES.md) · [Release notes](CHANGELOG.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [Project notice](NOTICE.md) · [MIT](LICENSE)
