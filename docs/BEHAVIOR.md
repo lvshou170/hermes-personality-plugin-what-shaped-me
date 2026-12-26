@@ -18,6 +18,14 @@ The classifier looks at available user wording, recent history and material iden
 
 A greeting alone creates no evidence. A qualifying action during ordinary conversation can count without an invitation. Missing evidence stays unknown. The classifier can miss negation, sarcasm, indirect instructions, prior context and non-Chinese phrasing.
 
+### Same readings, different counts
+
+In each case a script reads an article in two separate sessions. The first request names an article. The second leaves the article open but requires reading. Both prescribe the method, so its count stays at zero. The third invitation leaves the direction open. Both readings count and the practice enters `trial`.
+
+![Terminal output from SDK TestHost showing independent session counts of 0, 0 and 2](images/screens/sdk-choices.png)
+
+[Reproduce the test](DEVELOPMENT.md). The counts describe how the rules treat the supplied actions.
+
 ## Why two readings may count once
 
 Two readings in session A plus a comment in session B yield at most one eligible action session. The `independent_sessions` field counts qualifying sessions with matching method evidence in the current cycle. A trial needs at least two such sessions and support. A subject marked `recurring` and a method in `trial` answer different questions.

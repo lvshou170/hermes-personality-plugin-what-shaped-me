@@ -17,12 +17,23 @@ hermes plugins validate ./what-shaped-me --require-sdk --install-deps
 2. Run the second with `hermes_sdk` from Hermes 1.1.1 importable in that Python environment. Seven TestHost tests simulate sessions, interruptions, writes, cue attribution and revisions.
 3. The last two commands need the Hermes CLI in a disposable environment. Manifest checking loads plugin code. Validation with `--install-deps` may prepare the host runtime online. Only run them on a trusted checkout. On the release machine the SDK validator reported 16 passing checks.
 
+## Reproduce the SDK screenshots
+
+From the source root, use the Python environment from step 2 in a UTF-8 terminal at least 80 columns wide. Omit `--color` for plain text.
+
+```sh
+python -B -X utf8 tools/demo.py journal --color
+python -B -X utf8 tools/demo.py choices --color
+```
+
+The first command retrieves three revisions and checks the original citation. The second simulates two sessions per prompt and reports method counts of 0, 0 and 2. The terminal screenshots show output from these commands. Each run uses temporary storage, scripted text and real tool results from the plugin in TestHost. No model is needed. The [desktop screenshot](DESKTOP.md) uses a separate host and panel.
+
 ## Desktop build
 
 Run `python -IB -X utf8 tools/build_desktop.py` once for a fresh example profile. Follow the [desktop instructions](DESKTOP.md). The included JavaScript is generated from `tools/panel.jsx`. With a prepared Desktop checkout containing esbuild 0.28.2, verify it using `node tools/build_panel.cjs "/absolute/path/to/apps/desktop" --check`. Omit `--check` only to regenerate the file.
 
 ## What was tested
 
-Windows development checks used Hermes Agent 1.1.1 and a separate 1.0.3 host at `0d1146454c1f98757ec420f14ab480c29dc8367e`. The latter used real tool registration with simulated admissions, 541 turns and 1,314 tool operations. That development probe is separate from the public tests above. No live model interaction, visual desktop session or public catalog installation was exercised. These checks measure software behaviour under supplied actions.
+Windows development checks used Hermes Agent 1.1.1 and a separate 1.0.3 host at `0d1146454c1f98757ec420f14ab480c29dc8367e`. The latter used real tool registration with simulated admissions, 541 turns and 1,314 tool operations. That development probe is separate from the public tests above. No live model interaction, full desktop application session or public catalog installation was exercised. These checks measure software behaviour under supplied actions.
 
 For changes, include a minimal synthetic case and the expected result before and after the patch. [Contributing](../CONTRIBUTING.md)

@@ -17,12 +17,23 @@ hermes plugins validate ./what-shaped-me --require-sdk --install-deps
 2. 第二条需在能导入 Hermes 1.1.1 对应 `hermes_sdk` 的 Python 环境中运行。七项 TestHost 测试模拟不同会话、中断、写入、提示归因和修订。
 3. 最后两条需要在一次性测试环境使用 Hermes 命令行。清单检查会加载插件代码。带 `--install-deps` 的验证可能联网准备宿主运行环境。只对可信源码使用。本次发布环境中 SDK 校验通过 16 项检查。
 
+## 复现 SDK 截图
+
+在源码根目录使用上面第二项的 Python 环境。终端设为 UTF-8，建议至少 80 列。可省略 `--color` 关闭颜色。
+
+```sh
+python -B -X utf8 tools/demo.py journal --color
+python -B -X utf8 tools/demo.py choices --color
+```
+
+第一条命令读取三版日记并核对首版引用。第二条在每种提示下分别模拟两次会话，输出做法的独立会话数 0、0、2。两张终端截图取自这两次运行。脚本使用临时目录，输入和想法都是示例，工具返回值由 TestHost 中的插件生成。无需在线模型。[桌面截图](DESKTOP.zh-CN.md)使用另一套宿主和面板。
+
 ## 桌面构建
 
 运行 `python -IB -X utf8 tools/build_desktop.py` 创建一份新测试配置，随后按[桌面指南](DESKTOP.zh-CN.md)操作。发布包所附 JavaScript 来自 `tools/panel.jsx`。已准备好含 esbuild 0.28.2 的 Desktop 源码环境后，可用 `node tools/build_panel.cjs "/absolute/path/to/apps/desktop" --check` 核对。只有需要重新生成文件时才去掉 `--check`。
 
 ## 这次测到了哪里
 
-开发验证在 Windows 上分别使用 Hermes Agent 1.1.1 和提交为 `0d1146454c1f98757ec420f14ab480c29dc8367e` 的 1.0.3 宿主。后一组使用真实工具注册和模拟会话，共 541 轮、1,314 次工具操作。该开发探针独立于上面公开的测试。没有测试真实模型对话、实际桌面界面或公开商城安装。这些结果仅说明程序如何处理给定的行为。
+开发验证在 Windows 上分别使用 Hermes Agent 1.1.1 和提交为 `0d1146454c1f98757ec420f14ab480c29dc8367e` 的 1.0.3 宿主。后一组使用真实工具注册和模拟会话，共 541 轮、1,314 次工具操作。该开发探针独立于上面公开的测试。没有测试真实模型对话、完整桌面应用交互或公开商城安装。这些结果仅说明程序如何处理给定的行为。
 
 提交修改时请附上最小虚构示例和修复前后预期结果。[参与开发](../CONTRIBUTING.zh-CN.md)

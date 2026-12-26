@@ -1,3 +1,5 @@
+![What Shaped Me · 来路 — A trail leads from an open book into the hills](docs/images/banner.png)
+
 # What Shaped Me · 来路
 
 [简体中文](README.zh-CN.md) · [Documentation](docs/INDEX.md)
@@ -41,6 +43,14 @@ After [installing the SDK plugin](docs/INSTALL.md), try this in a local chat.
 > Open `way_wave` with `what_shaped_me_read`. In this same turn, use `what_shaped_me_journal` to start an interest called “What catches the eye?” Cite the returned `source_ref`. Tell me whether the write is pending.
 
 Let the turn finish. Ask for `list` and `read` in a later turn. [Walk through a counterexample](docs/EXAMPLES.md) · [Tool reference](docs/TOOLS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+
+## One judgment, three revisions
+
+The first entry focuses on the wave. A second look brings the tiny mountain into focus. The third entry separates size from attention. The last line, `edition_matched`, confirms that the original citation still checks out.
+
+![SDK journal output showing three revisions and a successful check of the first citation](docs/images/screens/sdk-journal.png)
+
+The [demo script](docs/DEVELOPMENT.md) supplies the text and actions in Hermes SDK TestHost. The plugin returns the history and the source check. See [how three invitations affect the count](docs/BEHAVIOR.md) and [the mood panel exclusive to the desktop research build](docs/DESKTOP.md).
 
 ## Before you use it
 

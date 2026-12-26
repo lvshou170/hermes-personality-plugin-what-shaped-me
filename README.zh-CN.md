@@ -1,3 +1,5 @@
+![来路 · What Shaped Me，翻开的书页间，一条小路通向远山](docs/images/banner-zh.png)
+
 # What Shaped Me · 来路
 
 [English](README.md) · [文档目录](docs/INDEX.zh-CN.md)
@@ -43,6 +45,14 @@
 > 调用 `what_shaped_me_read` 打开 `way_wave`。同一轮里用 `what_shaped_me_journal` 建立一个兴趣话题“画面里什么最引人注意？”，引用刚才返回的 `source_ref`。告诉我这条记录是否还在等待保存。
 
 等本轮结束，下一轮再请它用 `list` 和 `read` 核对。[完整的改判示例](docs/EXAMPLES.zh-CN.md) · [工具说明](docs/TOOLS.zh-CN.md) · [遇到问题](docs/TROUBLESHOOTING.zh-CN.md)
+
+## 一条判断，三个版本
+
+最初写下的是“浪占了画面的中心”。第二次回看，远处那座很小的山成了反例。第三版把大小和注意力分开了。最后一行的 `edition_matched` 表示第一版引用的短文仍能核对。
+
+![来路 SDK 运行结果，日记从第 1 版修订到第 3 版，初次引用核验通过](docs/images/screens/sdk-journal.png)
+
+这是[演示脚本](docs/DEVELOPMENT.zh-CN.md)在 Hermes SDK TestHost 上运行的结果。示例文字和操作由脚本给定，日记历史及核验结果由插件返回。另见[三种邀请的计数对比](docs/BEHAVIOR.zh-CN.md)和[仅桌面实验版提供的心情面板](docs/DESKTOP.zh-CN.md)。
 
 ## 使用前请留意
 
