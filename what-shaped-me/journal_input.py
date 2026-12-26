@@ -11,6 +11,7 @@ MAX_PARTS = 1024
 class Request:
     text: str = field(default="",repr=False)
     complete: bool = True
+    spaced: str = field(default="", repr=False)
 
 
 INCOMPLETE = Request(complete=False)
@@ -93,6 +94,11 @@ def read(value):
             parts.append(body)
             quoted_line=body.rsplit("\n",1)[-1].lstrip(" \t").startswith(">")
         text="".join(parts)
+        # Adjacent English parts may split a word or omit a space between
+        # words. Keep the original view and use a second one only for refusals.
+        if any(a[-1:].isascii() and a[-1:].isalpha() and b[:1].isascii() and b[:1].isalpha()
+               for a,b in zip(parts,parts[1:])):
+            return Request(_visible(text), spaced=_visible(" ".join(parts)))
     else:
         return INCOMPLETE
     return Request(_visible(text))

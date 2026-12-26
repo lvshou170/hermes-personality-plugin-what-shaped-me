@@ -142,5 +142,5 @@ def register(ctx):
     if base is not None:
         runtime = experience.register(bridge, base)
         openchoice_native.register(bridge, base, receipt=runtime.observed_private)
-        register_dialogue(bridge, base)
+        register_dialogue(bridge, base, runtime.language)
         ctx.register_hook("post_llm_call", bridge.finish)

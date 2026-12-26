@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import re
 
-from . import journal_input
+from . import journal_input, language_scope
 
 
 @dataclass(frozen=True)
@@ -51,6 +51,14 @@ _UNDECIDED = re.compile(r"是否|要不要|能不能|可不可以|有没有|考�
 
 
 def classify(message):
+    request=journal_input.read(message)
+    scope=_original(request)
+    if not request.complete or not request.text or request.text.startswith("/"):
+        return scope
+    return scope.combine(language_scope.paused(request.text, Scope))
+
+
+def _original(message):
     """Return only fixed flags, never user text, topic ids or permissions."""
     request=journal_input.read(message)
     if not request.complete:

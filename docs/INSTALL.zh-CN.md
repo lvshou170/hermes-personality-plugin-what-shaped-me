@@ -1,6 +1,6 @@
 # SDK 版安装、停用和卸载
 
-[English](INSTALL.md) · [项目首页](../README.zh-CN.md) · [文档目录](INDEX.zh-CN.md)
+[人格插件-来路](../README.zh-CN.md) · [使用指南](INDEX.zh-CN.md) · [English](INSTALL.md) · [日本語](INSTALL.ja.md)
 
 使用 Hermes Agent **1.1.1 或更新版本**，准备一个新的本机单人测试配置。SDK 版没有额外的 Python 依赖，也不需要单独提供密钥。实际对话仍需 Hermes 自身配置好模型。1.0.3 桌面用户请看[另一份指南](DESKTOP.zh-CN.md)。
 
@@ -8,16 +8,15 @@
 
 在测试配置对应的终端里运行 `hermes --version` 和 `hermes plugins list`。如果已有 `what-shaped-me`，先核对来源和版本，避免覆盖原安装和数据。
 
-## 2. 从 GitHub 安装
+## 2. 安装 V0.1.1 SDK 版
 
-需要精确安装首发版时，请从 [V0.1.0 发布页](https://github.com/lvshou170/what-shaped-me/releases/tag/V0.1.0)复制带 `--ref` 和 40 位提交号的命令。实测 CLI 的这个参数不能填版本标签。下列命令会获取**当时默认分支的内容**，日后可能变化。
+关闭测试网关。解压 [`what-shaped-me-V0.1.1-sdk.zip`](https://github.com/lvshou170/hermes-personality-plugin-what-shaped-me/releases/download/V0.1.1/what-shaped-me-V0.1.1-sdk.zip)，把里面的 `what-shaped-me` 目录复制到**新建测试配置**的 `plugins/` 下。确认文件位于 `plugins/what-shaped-me/plugin.yaml`，避免多套一层目录。遇到同名文件请停止。不要把测试文件放进日常使用的配置。
 
 ```sh
-hermes plugins install "https://github.com/lvshou170/what-shaped-me#what-shaped-me" --no-enable
 hermes plugins show what-shaped-me
 ```
 
-网址中 `#` 后面指向插件子目录。直接从 Git 安装可能出现来源未经商城审核的提醒。先核对作者、版本、源码和能力列表，再决定启用。仓库尚未公开时，可以先按[首页](../README.zh-CN.md)运行源码演示。SDK 压缩包供解压检查，这里的安装方式使用 Git。
+确认显示 `v0.1.1` 后继续。首次启用时 Hermes 可能联网准备隔离运行环境。[三语用法](LANGUAGES.md)
 
 ## 3. 启用并验收
 

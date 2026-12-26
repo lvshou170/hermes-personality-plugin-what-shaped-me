@@ -1,8 +1,10 @@
-# 文档目录 · V0.1.0
+# 人格插件-来路
 
-[English](INDEX.md) · [项目首页](../README.zh-CN.md)
+**使用指南 · V0.1.1** · [运行截图](SCREENSHOTS.zh-CN.md)
 
-第一次使用时，先看前两份指南，按 Hermes 宿主版本选择一个包。想先离线体验，请看[源码演示](../README.zh-CN.md)。两个包的发布版本号相同。
+[返回首页](../README.zh-CN.md) · [语言与指令](LANGUAGES.md) · [English](INDEX.md) · [日本語](INDEX.ja.md)
+
+想弄清 Hermes 连续两次读同一篇文章算不算兴趣，先看[判断规则](BEHAVIOR.zh-CN.md)。想直接试用，就按 Hermes Agent 的版本选一份安装说明。还没接模型也能跑[离线演示](../README.zh-CN.md)。
 
 ## 开始使用
 
@@ -32,7 +34,7 @@
 
 ## 版本与许可
 
-- [了解 V0.1.0 的功能](../CHANGELOG.zh-CN.md)
+- [了解 V0.1.1 的功能](../CHANGELOG.zh-CN.md)
 - [查阅项目声明与致谢](../NOTICE.zh-CN.md)
 - [了解 MIT 和商业使用](LICENSE-GUIDE.zh-CN.md)
 

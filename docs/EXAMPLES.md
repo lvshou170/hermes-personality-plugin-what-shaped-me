@@ -1,6 +1,6 @@
 # One reading, two judgments
 
-[简体中文](EXAMPLES.zh-CN.md) · [Home](../README.md) · [Documentation](INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](../README.md) · [Guides](INDEX.md) · [简体中文](EXAMPLES.zh-CN.md) · [日本語](EXAMPLES.ja.md)
 
 This walkthrough uses the SDK tools in a fresh local profile. You can copy the prompts into a conversation. The JSON blocks are **tool arguments for developers**. They assume a new topic with no intervening changes. Substitute the actual receipt and topic ID. Keep the four turns separate.
 
@@ -48,7 +48,9 @@ Repeat the read. With revision 2 confirmed, propose one change.
 
 ## 4. Check the earlier evidence
 
-> Look back at version one and verify the essay reference without returning its body.
+> Show me how the journal entry changed across all three revisions. What was the first impression based on? Check that the original citation still matches.
+
+Here you asked to see the history, so use `trace` and `read` as well as `source`. If you only want the citation checked, use `source` with `check_only=true` and leave out the history calls.
 
 ```json
 {"op":"trace","fields_json":"{\"id\":\"<ID>\",\"entry_revision\":1}"}
@@ -60,4 +62,4 @@ Repeat the read. With revision 2 confirmed, propose one change.
 
 Use `read` again. In a clean run, revision 3 is current and all three entries remain. This example illustrates a changed view. An interest alone does not enable a method trial.
 
-**Optional privacy check** — In another turn, use the exact sentence “这轮不要记录。” and ask to open an essay. When the restriction is recognized, there should be no `source_ref`. The host can still retain its chat history. [Rules](BEHAVIOR.md) · [Tool reference](TOOLS.md)
+**Optional privacy check** — In another turn, use the exact sentence “Do not record this turn.” and ask to open an essay. When the restriction is recognized, there should be no `source_ref`. The host can still retain its chat history. [Rules](BEHAVIOR.md) · [Tool reference](TOOLS.md)

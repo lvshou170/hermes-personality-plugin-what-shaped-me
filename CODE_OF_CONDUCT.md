@@ -1,8 +1,8 @@
 # Community guidelines
 
-[简体中文](CODE_OF_CONDUCT.zh-CN.md) · [Home](README.md) · [Documentation](docs/INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](README.md) · [Guides](docs/INDEX.md) · [简体中文](CODE_OF_CONDUCT.zh-CN.md) · [日本語](CODE_OF_CONDUCT.ja.md)
 
-These guidelines cover issues, pull requests and project discussions in either language. Help newcomers understand how to reproduce a result. Give credit for ideas and contributions. Discuss the observed behaviour and the evidence. A disagreement about personality or agency is welcome when expressed respectfully.
+These guidelines cover issues, pull requests and project discussions in any language. Help newcomers understand how to reproduce a result. Give credit for ideas and contributions. Discuss the observed behaviour and the evidence. A disagreement about personality or agency is welcome when expressed respectfully.
 
 Harassment, threats, discrimination, repeated unwanted contact, spam and sharing another person's private information are unacceptable. Never pressure a contributor to share a real conversation or journal.
 

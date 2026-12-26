@@ -1,6 +1,6 @@
 name: what-shaped-me
-version: "0.1.0"
-description: "What Shaped Me · 来路 — A personality plugin for Hermes Agent. Revisit judgments through a local reading journal with versioned sources."
+version: "0.1.1"
+description: "A Personality Plugin for Hermes Agent — What Shaped Me. Trace a change of mind back to a choice, an essay or a journal entry. English, Chinese and Japanese."
 requires_hermes: ">=1.1.1"
 provides_tools:
   - what_shaped_me_journal

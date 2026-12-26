@@ -1,6 +1,6 @@
 # Understanding the MIT license
 
-[简体中文](LICENSE-GUIDE.zh-CN.md) · [Home](../README.md) · [Documentation](INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](../README.md) · [Guides](INDEX.md) · [简体中文](LICENSE-GUIDE.zh-CN.md) · [日本語](LICENSE-GUIDE.ja.md)
 
 The [LICENSE](../LICENSE) file contains the complete English terms and copyright notice. This page is an informal explanation.
 

@@ -1,8 +1,8 @@
 # Project notice and credits
 
-[简体中文](NOTICE.zh-CN.md) · [Home](README.md) · [Documentation](docs/INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](README.md) · [Guides](docs/INDEX.md) · [简体中文](NOTICE.zh-CN.md) · [日本語](NOTICE.ja.md)
 
-What Shaped Me · 来路 is an independent community project by lvshou170 and contributors. Hermes Agent and Nous Research are mentioned for compatibility. No endorsement, affiliation or catalog acceptance is implied.
+What Shaped Me (来路) is a community-built personality plugin for Hermes Agent, maintained by lvshou170 and contributors. Hermes Agent and Nous Research are mentioned for compatibility. No endorsement, affiliation or catalog acceptance is implied.
 
 AI assisted development, testing, documentation and visual design. Behavioural labels and the mood display describe program state and revisable interpretations. They do not establish identity, emotion, sentience or intent.
 

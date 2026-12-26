@@ -43,7 +43,7 @@ def settle(path, values, events, now):
         db.execute("DELETE FROM visits WHERE stamp < ?", (now-86400,))
 
 
-def register_dialogue(ctx, base):
+def register_dialogue(ctx, base, languages=None):
     observations = Checks()
     folder = base.home / "behavior"
     database = folder / "verified-feedback-v1.sqlite"
@@ -58,11 +58,25 @@ def register_dialogue(ctx, base):
     def before(**values):
         if values.get("platform") not in ("local", "desktop", "cli") or not enabled():
             return {}
+        if languages is not None:
+            from .languages import command
+            if command(values.get("user_message")):
+                return {}
         previous = previous_exchange(values.get("conversation_history"))
         signal = observations.open_turn(values, previous.calls)
         cue = compose(values.get("user_message"), previous, signal)
         if not cue:
             return {}
+        if languages is not None:
+            from .evidence import _key
+            from .dialogue import _text
+            from . import desktop_text, phrasing
+            lang=languages.current(_key(values.get("session_id") or ""))
+            if lang!="zh":
+                cue=desktop_text.dialogue(_text(values.get("user_message")),lang,previous)
+            style=phrasing.cue(values.get("user_message"),lang)
+            if style:
+                cue+=" "+style
         return {"context": cue}
 
     def observe(**values):

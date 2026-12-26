@@ -1,14 +1,14 @@
-# 参与来路的开发
+# 怎样参与开发
 
-[English](CONTRIBUTING.md) · [项目首页](README.zh-CN.md) · [文档目录](docs/INDEX.zh-CN.md)
+[人格插件-来路](README.zh-CN.md) · [使用指南](docs/INDEX.zh-CN.md) · [English](CONTRIBUTING.md) · [日本語](CONTRIBUTING.ja.md)
 
-欢迎提交中英文翻译、示例、勘误和可复现的问题。一般疑问请看[求助指南](SUPPORT.zh-CN.md)，敏感问题请走[安全反馈](SECURITY.zh-CN.md)。
+欢迎提交中、英、日文润色建议、示例、勘误和可复现的问题。一般疑问请看[求助指南](SUPPORT.zh-CN.md)，敏感问题请走[安全反馈](SECURITY.zh-CN.md)。
 
 ## 一次修改怎样提交
 
 1. Fork 仓库，从 `main` 新建分支，一次聚焦一个问题。说明涉及 SDK 版还是桌面实验版。
 2. 使用虚构例子。修改归因逻辑时，请用“用户指定”和“开放选择”各做一次对照，工具动作保持一致。说明哪些结果应变化，哪些应保持原样。
-3. 按[开发指南](docs/DEVELOPMENT.zh-CN.md)运行对应测试。同步更新中英文文档和相关帮助、示例。修改面板时，一并提交 JSX 源码和生成的 JS。
+3. 按[开发指南](docs/DEVELOPMENT.zh-CN.md)运行对应测试。同步更新三种语言的文档和相关帮助、示例。修改面板时，一并提交 JSX 源码和生成的 JS。
 4. 新建 Pull Request，写明预期、实际表现、验证方法、尚未覆盖的情况、存储变化和外部参考。界面修改可附使用虚构数据的截图。
 
 请只提交你有权按 [MIT](LICENSE) 授权的材料。说明重要的 AI 辅助和相关第三方许可。个人路径、真实对话、凭据、数据库及构建压缩包请留在仓库外。请遵守[社区行为准则](CODE_OF_CONDUCT.zh-CN.md)。

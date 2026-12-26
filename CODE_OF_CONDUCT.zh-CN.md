@@ -1,8 +1,8 @@
 # 社区行为准则
 
-[English](CODE_OF_CONDUCT.md) · [项目首页](README.zh-CN.md) · [文档目录](docs/INDEX.zh-CN.md)
+[人格插件-来路](README.zh-CN.md) · [使用指南](docs/INDEX.zh-CN.md) · [English](CODE_OF_CONDUCT.md) · [日本語](CODE_OF_CONDUCT.ja.md)
 
-本准则适用于中英文 Issue、Pull Request 和项目讨论。请帮助新用户理解复现步骤，尊重并注明他人的贡献。讨论行为和证据时，可以对人格、主动性等问题持不同意见，请保持尊重。
+本准则适用于各语言的 Issue、Pull Request 和项目讨论。请帮助新用户理解复现步骤，尊重并注明他人的贡献。讨论行为和证据时，可以对人格、主动性等问题持不同意见，请保持尊重。
 
 禁止骚扰、威胁、歧视、反复进行不受欢迎的联系、发送垃圾信息或公开他人隐私。不要要求贡献者交出真实对话或私人日记。
 

@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import re
 
-from . import journal_input
+from . import journal_input, language_scope
 
 
 @dataclass(frozen=True)
@@ -89,6 +89,14 @@ _NO_CHANGE = re.compile(r"(?:禁止|不要|别|不许|不必|不|请勿)(?:再|�
 
 
 def classify(message):
+    request=journal_input.read(message)
+    scope=_original(request)
+    if not request.complete or not request.text or request.text.startswith("/"):
+        return scope
+    return scope.combine(language_scope.lookup(request.text, Scope))
+
+
+def _original(message):
     """Extract bounded directives only. Full quoted examples and slash commands have no effect."""
     request=journal_input.read(message)
     if not request.complete:

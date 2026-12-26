@@ -1,5 +1,6 @@
 """Offline companion essays. URLs are provenance only. No fetch, crawl or automatic read."""
 from hashlib import sha256
+from . import editions, prior_editions
 
 ESSAYS = (
     ("way_greetings", "不懂语言的人，听得出停顿吗", "声音与交流",
@@ -35,8 +36,13 @@ ESSAYS = (
 )
 
 
-def catalogue(local, *, include_builtin=False):
+def catalogue(local, *, include_builtin=False, language='zh'):
     """The operator's catalogue always wins, including on URL or edition collisions."""
+    translated = {"en": editions.EN, "ja": editions.JA}.get(language)
+    return _catalogue(local, include_builtin, translated)
+
+
+def _catalogue(local, include_builtin, translated):
     if not local and not include_builtin:
         return ()
     cards = list(local)
@@ -44,9 +50,20 @@ def catalogue(local, *, include_builtin=False):
     urls = {r["url"].rstrip("/") for r in cards}
     editions = {r["edition_sha256"] for r in cards}
     for key,title,reason,credit,url,body in ESSAYS:
+        if translated:
+            title,reason,credit,body = translated[key]
         edition = sha256(body.encode("utf8")).hexdigest()
         if key in ids or url.rstrip("/") in urls or edition in editions:
             continue
         cards.append(dict(id=key,title=title,reason=reason,source=credit,url=url,
                           body=body,edition_sha256=edition,companion=True))
     return cards
+
+
+def all_editions(local, *, include_builtin=False):
+    """For exact citation lookup only. The public shelf shows a single edition per ID."""
+    found = {}
+    for texts in (None, editions.EN, editions.JA, prior_editions.EN, prior_editions.JA):
+        for card in _catalogue(local, include_builtin, texts):
+            found[card["id"],card["edition_sha256"]] = card
+    return tuple(found.values())

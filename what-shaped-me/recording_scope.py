@@ -1,7 +1,7 @@
 """Recognize requests to leave this exchange out of the journal. Never grant permission."""
 import re
 
-from . import journal_input
+from . import journal_input, language_scope
 
 # Limit the distance to a named object. Never jump across an independent clause.
 _NEGATIVE = (r"(?:不要|(?<![特分个识区差类])别|请勿|勿|不许|不必|不用|不准|不能|不想|不需要|不希望|"
@@ -51,6 +51,9 @@ def refused(message):
     if not request.complete:
         return True
     text=request.text
+    if (language_scope.refuses(text, write=True) or
+            (request.spaced and language_scope.refuses(request.spaced, write=True))):
+        return True
     if not text:
         return False
     return any(rule.search(text) for rule in

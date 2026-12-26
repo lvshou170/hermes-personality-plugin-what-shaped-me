@@ -1,6 +1,6 @@
 # What counts as evidence?
 
-[简体中文](BEHAVIOR.zh-CN.md) · [Home](../README.md) · [Documentation](INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](../README.md) · [Guides](INDEX.md) · [简体中文](BEHAVIOR.zh-CN.md) · [日本語](BEHAVIOR.ja.md)
 
 A reading receipt says the tool returned a particular local text. A journal entry records a proposed interpretation. Later evidence can change that interpretation. These are different records.
 
@@ -16,11 +16,11 @@ The classifier looks at available user wording, recent history and material iden
 | 早啊 · Good morning | No direction observed | No direction observed |
 | 继续吧 · Continue | Unknown | Unknown |
 
-A greeting alone creates no evidence. A qualifying action during ordinary conversation can count without an invitation. Missing evidence stays unknown. The classifier can miss negation, sarcasm, indirect instructions, prior context and non-Chinese phrasing.
+A greeting alone creates no evidence. A qualifying action during ordinary conversation can count without an invitation. Missing evidence stays unknown. The classifier can miss negation, sarcasm, indirect instructions, prior context and mixed-language phrasing.
 
 ### Same readings, different counts
 
-In each case a script reads an article in two separate sessions. The first request names an article. The second leaves the article open but requires reading. Both prescribe the method, so its count stays at zero. The third invitation leaves the direction open. Both readings count and the practice enters `trial`.
+In each case a script reads an article in two separate sessions. The first request specifies the essay on Hokusai’s wave. The second leaves the article open but requires reading. Both prescribe the method, so its count stays at zero. The third invitation leaves the direction open. Both readings count and the practice enters `trial`.
 
 ![Terminal output from SDK TestHost showing independent session counts of 0, 0 and 2](images/screens/sdk-choices.png)
 

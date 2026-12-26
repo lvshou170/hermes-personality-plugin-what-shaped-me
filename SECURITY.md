@@ -1,8 +1,8 @@
 # Security policy
 
-[简体中文](SECURITY.zh-CN.md) · [Home](README.md) · [Documentation](docs/INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](README.md) · [Guides](docs/INDEX.md) · [简体中文](SECURITY.zh-CN.md) · [日本語](SECURITY.ja.md)
 
-Security reports are welcome for the V0.1.0 SDK and desktop packages. This is an experimental community project with no guaranteed response or maintenance period. Use synthetic data in a disposable local profile. The desktop build has broader access to host state.
+Security reports are welcome for the V0.1.1 SDK and desktop packages. This is an experimental community project with no guaranteed response or maintenance period. Use synthetic data in a disposable local profile. The desktop build has broader access to host state.
 
 ## Report privately
 

@@ -1,7 +1,7 @@
 """Turn-local refusals to retrieve private journal history. Never grants read or write access."""
 import re
 
-from . import journal_input
+from . import journal_input, language_scope
 
 # Parse an action and its object together. A time adjective alone ("旧版本", "历史最高价")
 # is not evidence that a private record was requested. Keep modifiers bounded and local.
@@ -58,6 +58,9 @@ def refused(message):
     if not request.complete:
         return True
     text=request.text
+    if (language_scope.refuses(text, write=False) or
+            (request.spaced and language_scope.refuses(request.spaced, write=False))):
+        return True
     negative=_NEG_CHAR.search(text)
     if not negative:
         return False

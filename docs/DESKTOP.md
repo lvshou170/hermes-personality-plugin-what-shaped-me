@@ -1,20 +1,20 @@
 # Desktop research build for Hermes Agent 1.0.3
 
-[简体中文](DESKTOP.zh-CN.md) · [Home](../README.md) · [Documentation](INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](../README.md) · [Guides](INDEX.md) · [简体中文](DESKTOP.zh-CN.md) · [日本語](DESKTOP.ja.md)
 
-This optional Windows-tested adapter uses private 1.0.3 session interfaces. Its internal ID is `behavior_layer`. Its release version is **V0.1.0**. It adds a status-bar mood panel, notes, drafts and feedback. The catalog submission covers only the [SDK build](INSTALL.md).
+This optional Windows-tested adapter uses private 1.0.3 session interfaces. Its internal ID is `behavior_layer`. Its release version is **V0.1.1**. It adds a status-bar mood panel, notes, drafts and feedback. The planned catalog entry covers only the [SDK build](INSTALL.md).
 
 ## Mood panel preview
 
-![Three tabs from the desktop build showing the current state, seven observations and a revised expectation](images/screens/desktop-panels.png)
+![Now, History and Review in the experimental desktop panel](images/screens/desktop-panels.png)
 
-The Chinese tabs show the current state, history and review from left to right. In use, one tab opens at a time. The numbers 1 and 2 on the right identify revisions of the same entry.
+From left to right, the panel shows Now, History and Review. The numbers 1 and 2 mark revisions of one entry. Use the selector in the upper right to change languages. [Language settings](LANGUAGES.md) · [All four tabs, including Growth](SCREENSHOTS.md)
 
-Seven scripted turns on a 1.0.3 test host supplied the data. We loaded that response into the release panel in an isolated browser and captured the three tabs side by side. No personal session or live model was involved. The catalog SDK build has no panel.
+The SDK build has no panel. We ran seven scripted turns in a temporary local profile and displayed the host response in the actual panel component in an isolated browser. Scrollable tabs are shown in full. Only one tab opens at a time. No personal chats or live model calls were used for these captures.
 
 ## Prepare a separate test profile
 
-1. Extract `what-shaped-me-V0.1.0-desktop-1.0.3.zip` and locate `example-profile/`. It contains synthetic material and sample settings. If you have the full source archive instead, run the following from its root.
+1. Extract [`what-shaped-me-V0.1.1-desktop-1.0.3.zip`](https://github.com/lvshou170/hermes-personality-plugin-what-shaped-me/releases/download/V0.1.1/what-shaped-me-V0.1.1-desktop-1.0.3.zip) and locate `example-profile/`. It contains synthetic material and sample settings. If you have the full source archive instead, run the following from its root.
 
 ```sh
 python -IB -X utf8 tools/build_desktop.py

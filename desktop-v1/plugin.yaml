@@ -1,7 +1,7 @@
 name: behavior_layer
-version: 0.1.0
+version: 0.1.1
 kind: standalone
-description: What Shaped Me · 来路 · 自主选读、暂放与回访、选择轨迹、复盘与改判、原稿对照与批量核验
+description: "人格插件-来路 · Hermes Agent 1.0.3 桌面实验版。回看选读和改判的经过，支持心情面板、手记、草稿与中英日三语切换。"
 provides_hooks:
   - pre_llm_call
   - post_llm_call

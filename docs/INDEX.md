@@ -1,8 +1,10 @@
-# Documentation · V0.1.0
+# A Personality Plugin for Hermes Agent — What Shaped Me
 
-[简体中文](INDEX.zh-CN.md) · [Home](../README.md)
+**Guides · V0.1.1** · [Screenshots](SCREENSHOTS.md)
 
-New to Hermes? Start with the first two guides and choose one build. For an offline demonstration, use the [source archive instructions](../README.md). The two packages share a release number. The host version determines which one to use.
+[Project home](../README.md) · [Language settings](LANGUAGES.md) · [简体中文](INDEX.zh-CN.md) · [日本語](INDEX.ja.md)
+
+Curious why Hermes picked the same essay twice? Start with [how choices are counted](BEHAVIOR.md). To try the plugin, choose the setup guide for your version of Hermes Agent. The [offline demo](../README.md) runs without a model.
 
 ## Get started
 
@@ -32,7 +34,7 @@ New to Hermes? Start with the first two guides and choose one build. For an offl
 
 ## Release and licensing
 
-- [See what shipped in V0.1.0](../CHANGELOG.md)
+- [Changes in V0.1.1](../CHANGELOG.md)
 - [Read the project notice and credits](../NOTICE.md)
 - [Understand MIT and commercial use](LICENSE-GUIDE.md)
 

@@ -1,20 +1,20 @@
 # Hermes Agent 1.0.3 桌面实验版
 
-[English](DESKTOP.md) · [项目首页](../README.zh-CN.md) · [文档目录](INDEX.zh-CN.md)
+[人格插件-来路](../README.zh-CN.md) · [使用指南](INDEX.zh-CN.md) · [English](DESKTOP.md) · [日本語](DESKTOP.ja.md)
 
-这个独立适配器使用 1.0.3 的内部会话接口，在 Windows 上验证过。内部标识仍是 `behavior_layer`，发布版本为 **V0.1.0**。它提供状态栏心情面板、手记、草稿和行为反馈。商城仅申请 [SDK 版](INSTALL.zh-CN.md)。
+这个独立适配器使用 1.0.3 的内部会话接口，在 Windows 上验证过。内部标识仍是 `behavior_layer`，发布版本为 **V0.1.1**。它提供状态栏心情面板、手记、草稿和行为反馈。商城计划只提交 [SDK 版](INSTALL.zh-CN.md)。
 
 ## 心情面板预览
 
-![桌面实验版的此刻、轨迹、回望三页并排展示，含七次记录和一次预期落差](images/screens/desktop-panels.png)
+![桌面心情面板的此刻、轨迹和回望](images/screens/desktop-panels-zh.png)
 
-从左到右是「此刻」「轨迹」「回望」。实际使用时一次打开一页。右侧的 1 和 2 是同一条记录的版本号。
+从左到右是「此刻」「轨迹」「回望」。右侧的 1 和 2 是同一条记录的版本号。点右上角可以切换语言。[切换示例](LANGUAGES.md) · [查看四页原图，含「成长」](SCREENSHOTS.zh-CN.md)
 
-数据来自 1.0.3 测试环境的七轮脚本操作。我们在隔离浏览器中为发布版面板接入这份回执，把三个标签页并排截图。未连接日用会话或在线模型。商城 SDK 版不含此面板。
+我们在独立的临时配置里跑了七轮脚本操作，把宿主返回的数据交给隔离浏览器里的实际面板组件显示。可以滚动的页面已展开截全，使用时一次只打开一页。截图使用虚构示例，未接入私人聊天或在线模型。
 
 ## 单独准备测试配置
 
-1. 解压 `what-shaped-me-V0.1.0-desktop-1.0.3.zip`，找到 `example-profile/`，里面是虚构材料和示例设置。如果下载的是完整源码包，请在源码根目录运行下面的命令。
+1. 解压 [`what-shaped-me-V0.1.1-desktop-1.0.3.zip`](https://github.com/lvshou170/hermes-personality-plugin-what-shaped-me/releases/download/V0.1.1/what-shaped-me-V0.1.1-desktop-1.0.3.zip)，找到 `example-profile/`，里面是虚构材料和示例设置。如果下载的是完整源码包，请在源码根目录运行下面的命令。
 
 ```sh
 python -IB -X utf8 tools/build_desktop.py

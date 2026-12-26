@@ -1,6 +1,6 @@
 # 一轮对话怎样写进日记
 
-[English](ARCHITECTURE.md) · [项目首页](../README.zh-CN.md) · [文档目录](INDEX.zh-CN.md)
+[人格插件-来路](../README.zh-CN.md) · [使用指南](INDEX.zh-CN.md) · [English](ARCHITECTURE.md) · [日本語](ARCHITECTURE.ja.md)
 
 公开的 SDK 包位于 `what-shaped-me/`。会话身份由宿主提供。工具参数不能指定数据目录，也不能自行声明一次行为是否独立。
 
@@ -23,6 +23,8 @@ turn.end           -> on_session_end -> finish
 | --- | --- |
 | `__init__.py` | SDK 生命周期、两个工具和本机会话检查 |
 | `choice_origin.py` | 触发情境、选题和做法的归属 |
+| `languages.py`, `phrasing.py` | 会话语言和单轮语气建议，不改变权限 |
+| `editions.py`, `prior_editions.py` | 英日语现行短文和旧引用所需的原稿 |
 | `reading_room.py` | 短文正文、参考链接和版本摘要 |
 | `personal_history.py` | 参数检查、SQLite 事务和修订记录 |
 | `practice.py` | 证据匹配、试用状态和固定做法提示 |

@@ -1,6 +1,7 @@
 """Attribution of observed actions, not a classifier of anyone's motives."""
 from dataclasses import dataclass
 import re
+from . import choice_languages
 
 UNKNOWN = "unknown"
 USER = "user_directed"
@@ -51,15 +52,16 @@ def from_turn(payload, current, history=(), readings=(), suggested=False):
             or payload.get("attachments_v1") or not isinstance(history,(tuple,list))):
         return Choice()
     text = text.strip()
-    if _CARRY.fullmatch(text):
+    if _CARRY.fullmatch(text) or choice_languages.CARRY.fullmatch(text):
         return Choice()
     invited = bool(_INVITE.search(text))
-    directed = bool(_TARGET.search(text) or _BARE_READ.search(text))
+    directed = bool(_TARGET.search(text) or _BARE_READ.search(choice_languages.bare_subject(text)))
     lower = text.casefold()
     for card in readings:
         if any(str(card.get(k) or "").strip().casefold() in lower for k in ("id","title") if card.get(k)):
             directed = True
     methods = frozenset(code for code,rule in _ACTION.items() if rule.search(text))
+    invited,directed,methods=choice_languages.extend(text,invited,directed,methods)
     if invited and not directed and re.search(r"要不要|自行决定是否|也可以不[读看选做]|whether",text,re.I):
         methods = frozenset()
     if directed and re.search(r"读|看(?:看|下|一眼)|[查翻]阅|\bread\b",text,re.I):

@@ -1,6 +1,6 @@
 # Troubleshooting and known limits
 
-[简体中文](TROUBLESHOOTING.zh-CN.md) · [Home](../README.md) · [Documentation](INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](../README.md) · [Guides](INDEX.md) · [简体中文](TROUBLESHOOTING.zh-CN.md) · [日本語](TROUBLESHOOTING.ja.md)
 
 Start with `hermes --version` and `hermes plugins list` in the affected **test profile**. Write down the plugin version and one error code. Use invented text to reproduce the problem.
 
@@ -21,6 +21,6 @@ Start with `hermes --version` and `hermes plugins list` in the affected **test p
 
 ## Known limits
 
-Windows and simulated local sessions were used for release checks. A host or model can skip a requested tool. The six essays are bundled in Chinese. Attribution is heuristic. Results in another language can differ. The supported adapters have different storage and no automatic cross-version import. A website changing does not change an offline receipt.
+Windows and simulated local sessions were used for release checks. A host or model can skip a requested tool. The six essays are available in Chinese, English and Japanese. Attribution is heuristic. Results in another language can differ. The supported adapters have different storage and no automatic cross-version import. A website changing does not change an offline receipt.
 
 [Ask for help](../SUPPORT.md) · [Report a security concern privately](../SECURITY.md)

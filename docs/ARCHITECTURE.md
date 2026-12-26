@@ -1,6 +1,6 @@
 # How a turn becomes a journal entry
 
-[简体中文](ARCHITECTURE.zh-CN.md) · [Home](../README.md) · [Documentation](INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](../README.md) · [Guides](INDEX.md) · [简体中文](ARCHITECTURE.zh-CN.md) · [日本語](ARCHITECTURE.ja.md)
 
 The public SDK package lives in `what-shaped-me/`. The host provides session identity. Tool arguments cannot choose the data directory or declare an action independent.
 
@@ -23,6 +23,8 @@ turn.end           -> on_session_end -> finish
 | --- | --- |
 | `__init__.py` | SDK lifecycle, two tools and local session checks |
 | `choice_origin.py` | Trigger, topic and method labels |
+| `languages.py`, `phrasing.py` | Session language and optional tone cues for this turn. Permissions stay the same. |
+| `editions.py`, `prior_editions.py` | Current English and Japanese essays and archived text for earlier citations |
 | `reading_room.py` | Essay bodies, credit links and edition hashes |
 | `personal_history.py` | Validation, SQLite transaction and revisions |
 | `practice.py` | Matching evidence, trial state and fixed method suggestions |

@@ -12,7 +12,8 @@ import secrets
 
 from . import projection as p, composition_native as source
 from .dialogue import _speech, _text, _WORK, _CURIOUS, _LISTEN, _PAUSE, _LOCAL_HOLD, previous_exchange, _NEXT
-from . import choice_origin, practice, reading_room, discovery, pause_scope, lookup_scope, journal_input, recording_scope, recall_scope
+from . import languages, localized, desktop_text
+from . import phrasing, choice_origin, practice, reading_room, discovery, pause_scope, lookup_scope, journal_input, recording_scope, recall_scope
 from .evidence import _key, received
 from . import personal_history as journal
 from .host_v1 import bound_claim
@@ -22,7 +23,8 @@ from .evolution_native import _native_correlation_valid, future_request
 NAME = "persona_experience"
 SCHEMA = dict(name=NAME,description=(
     "Optional local reflection and exploration for this Desktop chat. "
-    "current reads modeled state. list and read open local public material cards and companion essays by id. "
+    "current reads modeled state. list takes only op and lists local materials. Use read with id to open one. "
+    "Only discover accepts focus. "
     "discover lists up to three suggestions only. Set focus to mix, shelf (no history), unconfirmed "
     "(no recent matching receipt, not necessarily new), reread (same edition), changed (same id with "
     "a different prior edition), or pair (two companion essays and an optional editorial question; "
@@ -36,7 +38,7 @@ SCHEMA = dict(name=NAME,description=(
     "This never changes facts, permissions or long-term preferences."),
     parameters=dict(type="object",additionalProperties=False,required=["op"],properties={
         "op":dict(type="string",enum=["current","list","read","report","discover"]),
-        "focus":dict(type="string",enum=list(discovery.FOCI)),
+        "focus":dict(type="string",enum=list(discovery.FOCI),description="Only for discover. Omit for list and read."),
         "skip_ids":dict(type="array",maxItems=16,uniqueItems=True,
                         items=dict(type="string",pattern="^[a-z0-9][a-z0-9_-]{0,47}$")),
         "id":dict(type="string",maxLength=128),
@@ -59,6 +61,10 @@ def activity_of(message):
         return "exploration"
     if any(w in text for w in ("创作","写诗","小说","故事","画一","草稿","灵感")):
         return "creative_work"
+    if languages.detect(text)=="zh":return "conversation"
+    if desktop_text.CREATE.search(text):return "creative_work"
+    if desktop_text.WORK.search(text):return "technical_work"
+    if desktop_text.EXPLORE.search(text):return "exploration"
     return "conversation"
 
 
@@ -101,6 +107,7 @@ class Moment:
     declaration: dict | None = None
     expected_slot: tuple | None = None
     turn: str = ""
+    language: str = "zh"
     report: dict | None = None
     pending: dict | None = field(default=None,repr=False)
     facts: set = field(default_factory=set)
@@ -325,6 +332,7 @@ class Runtime:
         self.order = count()
         self.worker = None
         self.receipts = OrderedDict()
+        self.language = languages.Languages()
         self.journal_state = OrderedDict()
         self.preference_state = OrderedDict()
         self.practice_state = OrderedDict()
@@ -369,10 +377,25 @@ class Runtime:
         except Exception:
             return False
 
-    def materials(self):
+    def materials(self,language="zh"):
         if not source.policy(self.home)["materials"]:
             return ()
-        return reading_room.catalogue(source.materials(self.home))
+        return reading_room.catalogue(source.materials(self.home),language=language)
+
+    def editions(self):
+        if not self.allowed("material"):return ()
+        return reading_room.all_editions(source.materials(self.home))
+
+    def switch_language(self, params, *, session_id=None, **kw):
+        # Same owner-bound RPC surface as the panel. No file or permission changes.
+        if (not session_id or not self.active() or type(params) is not dict
+                or set(params)-{"session_id","profile","mode"}
+                or params.get("session_id",session_id)!=session_id
+                or params.get("mode") not in languages.OPTIONS):
+            return {"error":"invalid_language"}
+        mode=params["mode"]
+        lang=self.language.select(_key(session_id),mode=mode)
+        return {"language":lang,"language_mode":mode}
 
     def journal_note(self,sid,stamp,outcome):
         self.remember(self.journal_state,sid,stamp,outcome)
@@ -387,7 +410,7 @@ class Runtime:
     def status(self, params, *, session_id=None, **kw):
         # The gateway authorizes session:control and ownership before this callback.
         if not session_id:
-            return {"status":"draft","version":"0.1.0"}
+            return {"status":"draft","version":"0.1.1"}
         if (not self.active() or type(params) is not dict or set(params)-{"session_id","profile"}
                 or params.get("session_id",session_id)!=session_id):
             return {"status":"unavailable"}
@@ -412,7 +435,8 @@ class Runtime:
                 return {"status":"unavailable"}
             journal_on=self.journaling()
             growth=self.base._engine().enabled
-            value.update(version="0.1.0", switches=_switches(self.base),
+            value.update(language=self.language.current(key),language_mode=self.language.get(key)[0],
+                         version="0.1.1", switches=_switches(self.base),
                          journal=journal_on,journal_status=last if journal_on or last=="skipped" else None,
                          receipt=receipt if value["status"] in ("ready","empty") else None,
                          materials=len(self.materials()),
@@ -445,6 +469,11 @@ class Runtime:
         if not row or type(row.payload) is not dict:
             return {}
         original,current=journal_input.pair(row.payload.get("text"),message)
+        mode=languages.command(message) if (original.complete and row.payload.get("text")==message
+                                                and not row.payload.get("attachments_v1")) else None
+        lang=self.language.select(_key(sid),message=original,mode=mode)
+        if mode:
+            return {"action":"block","message":languages.confirmation(mode,lang)}
         skip=skip_recording(original)
         no_recall=skip_recall(original)
         lookup=lookup_scope.classify(original)
@@ -468,14 +497,17 @@ class Runtime:
                 except (ValueError,OSError):
                     declaration=None
         guide=guide_hint(current) if not declaration else ""
-        just_help=bool(guide and guide_only(current))
+        extended=languages.detect(current)!="zh"
+        if extended and not guide and desktop_text.HELP.search(current.text) and desktop_text.GUIDE.search(current.text):
+            guide="persona_journal op=help"
+        just_help=bool(guide and (guide_only(current) or (extended and desktop_text.ONLY.search(current.text))))
         if current!=original and guide_only(original) and (initial_guide:=guide_hint(original)):
             guide=initial_guide
             just_help=True
         key = (sid,v["turn_id"])
         with self.lock:
             state=self.turns.setdefault(key,Moment(claim,activity,owner,skip or bool(pauses.view) or lookup.readonly,
-                                                   no_record=skip,
+                                                   no_record=skip,language=lang,
                                                    pauses=pauses,skip_recall=pauses.no_lookup or no_recall,
                                                    guide_only=just_help,lookup=lookup,
                                                    incomplete_input=not (original.complete and current.complete),
@@ -485,31 +517,38 @@ class Runtime:
             while len(self.turns)>128:
                 self.turns.popitem(last=False)
         context = []
+        def translated(default, *, allow=False, hint=False, mood=False, shelf=False):
+            if state.language=="zh":
+                return default
+            cue=desktop_text.context(state,state.language,current.text,guide=guide and self.journaling(),
+                                     allow=allow,hint=hint,mood=mood,shelf=shelf)
+            return {"context":cue} if cue else {}
+
         if state.incomplete_input:
-            return {"context":"这轮无法完整检查输入中的隐私要求，已关闭经历查阅、记录和素材读取。静态帮助仍可用。"} if self.journaling() else {}
+            return translated({"context":"这轮无法完整检查输入中的隐私要求，已关闭经历查阅、记录和素材读取。静态帮助仍可用。"}) if self.journaling() else {}
         allow=not skip and not state.skip_recall and not declaration and private_cues_allowed(
             message,v.get("conversation_history") or (),request=current)
         if declaration:
             context.append("这是一条明确的长期反馈。将在本轮正常完成后核验，请勿提前声称已保存、已采纳或重复提交。")
         if guide and self.journaling():
-            return {"context":guide}
+            return translated({"context":guide})
         if state.lookup.readonly and (state.lookup.limited or not state.pauses.view) and self.journaling():
             if not state.skip_recall:
                 context.append(state.lookup.cue())
                 if not state.lookup.limited and not state.no_record:
                     context.append(historical_practice_hint(_speech(_text(message))))
-            return {"context":"".join(context)} if context else {}
+            return translated({"context":"".join(context)} if context else {})
         if state.pauses.view and self.journaling():
             # Don't offer unrelated practice or suggest changing state while browsing.
             if state.skip_recall:
-                return {"context":"".join(context)} if context else {}
+                return translated({"context":"".join(context)} if context else {})
             if allow:
                 context.append(pause_scope.hint(state.pauses))
             else:
                 context.append("本轮经历工具只读，不要改变话题状态或日期。")
-            return {"context":"".join(context)}
+            return translated({"context":"".join(context)})
         if state.no_record:
-            return {"context":"本轮不新增经历、阅读凭证或心情样本。不要提出写入或自评。"}
+            return translated({"context":"本轮不新增经历、阅读凭证或心情样本。不要提出写入或自评。"})
         hint=invitation(message,activity,state.lookup) if allow and not state.pauses.denied else ""
         if allow and self.journaling():
             if hint:context.append(hint)
@@ -525,7 +564,8 @@ class Runtime:
                                 context.append(offer.cue)
                 except (OSError,ValueError,sqlite3.Error):
                     pass  # An unavailable history must not suppress the rest of the session.
-        if allow and activity=="exploration" and source.policy(self.home)["materials"]:
+        shelf=allow and activity=="exploration" and source.policy(self.home)["materials"]
+        if shelf:
             context.append("有兴趣时可用 persona_experience discover 看候选再选读，也可转向别处。")
         try:
             mood=p.snapshot(self.home,sid) if p.enabled(self.home) else None
@@ -537,7 +577,10 @@ class Runtime:
             if cue:context.append(cue)
             if activity!="technical_work" and (hint or "心情" in _text(v.get("user_message"))):
                 context.append("可选用 persona_experience 记下变化或交织的感受，没必要例行打分。")
-        return {"context":"".join(context)} if context else {}
+        return translated({"context":"".join(context)} if context else {}, allow=allow,
+                          hint=self.journaling() and not state.pauses.denied and
+                          (hint or desktop_text.HELP.search(current.text) or desktop_text.EXPLORE.search(current.text)),
+                          mood=mood is not None and (hint or re.search("mood|feeling|気分|気持ち",current.text,re.I)),shelf=shelf)
 
     def get_turn(self, sid, tid):
         with self.lock:
@@ -592,17 +635,17 @@ class Runtime:
             elif a["op"]=="source":
                 link=journal.linked(root,a["id"],a["entry_revision"])
                 source_kind=link["kind"]
-                result=journal.resolve(root,link,self.allowed,self.materials,
+                result=journal.resolve(root,link,self.allowed,self.editions,
                                        check_only=a.get("check_only",False))
             elif a["op"]=="audit":
-                result=journal.audit(root,a,s,self.allowed,self.materials)
+                result=journal.audit(root,a,s,self.allowed,self.editions)
                 review_sources=result["included_kinds"]
             elif a["op"]=="related":
                 current=self._turn_source(state,a["source_ref"]) if "source_ref" in a else None
-                result=journal.related(root,a,s,self.allowed,self.materials,current=current)
+                result=journal.related(root,a,s,self.allowed,self.editions,current=current)
                 source_kind=result["kind"]
             elif a["op"]=="compare":
-                result=journal.compare(root,a,self.allowed,self.materials)
+                result=journal.compare(root,a,self.allowed,self.editions)
                 source_kind=result["kind"]
             elif a["op"] in ("reviews","answer_history"):
                 review_sources=tuple(k for k in journal.review_index.KINDS if self.allowed(k))
@@ -611,7 +654,7 @@ class Runtime:
                 cards=None
                 if a["op"]=="patterns" and self.allowed("material"):
                     source_kind="material"
-                    cards=self.materials()
+                    cards=self.editions()
                 result=journal.inspect(root,a,s,materials=cards)
             else:
                 claim=state.claim
@@ -625,12 +668,14 @@ class Runtime:
                     if state.pending is not None:raise journal.Invalid("one_entry_per_turn")
                     if self.turns.get((s,t)) is not state:raise ValueError
                     state.pending=proposed
-                result=dict(id=proposed["id"],pending_completion=True,
+                result=dict(id=proposed["id"],pending_completion=True,save_note=phrasing.saving(state.language),
                             proposed_revision=a.get("base_revision",0)+1)
             if not self.journaling() or self.get_turn(s,t) is not state:raise ValueError
             if source_kind and not self.allowed(source_kind):raise journal.Invalid("source_unavailable")
             if any(not self.allowed(k) for k in review_sources):raise journal.Invalid("source_unavailable")
-            return json.dumps(dict(ok=True,result=result),ensure_ascii=False)
+            if a["op"]=="help":
+                result=localized.guide(result,state.language)
+            return json.dumps(dict(ok=True,result=localized.render(result,state.language)),ensure_ascii=False)
         except journal.Invalid as e:
             return json.dumps(dict(ok=False,error=str(e)))
         except Exception:
@@ -686,23 +731,27 @@ class Runtime:
                 root=None
                 if focus not in ("pair","shelf") and not state.skip_recall and self.journaling():
                     root=private_state(self.home,state.owner)
-                result=discovery.discover(self.materials(),args,_key(s),history_root=root,now=time())
+                result=discovery.discover(self.materials(state.language),args,_key(s),history_root=root,now=time())
                 if self.get_turn(s,t) is not state or not self.allowed("material"):
                     raise discovery.Invalid("materials_unavailable")
+                result=desktop_text.discovery_text(result,state.language,discovery.PAIRS)
                 if focus != "shelf" and not state.readings:
                     state.suggested = True
                 if result["history_used"] and (state.skip_recall or not self.journaling()):
                     raise discovery.Invalid("history_unavailable")
             elif op in ("list","read") and source.policy(self.home)["materials"]:
-                cards = self.materials()
+                cards = self.materials(state.language)
                 if self.get_turn(s,t) is not state or not self.allowed("material"):
                     raise ValueError
                 if op=="list" and set(args)=={"op"}:
                     result = {"items":[dict(id=r["id"],title=r["title"],topic=r["reason"],
                                             companion=bool(r.get("companion"))) for r in cards]}
                 elif op=="read" and set(args) in ({"op","id"},{"op","id","edition_sha256"}):
-                    card = next(r for r in cards if r["id"]==args["id"])
-                    if "edition_sha256" in args and args["edition_sha256"]!=card["edition_sha256"]:
+                    if "edition_sha256" in args:
+                        cards=self.editions()
+                    card=next((r for r in cards if r["id"]==args["id"] and
+                               ("edition_sha256" not in args or args["edition_sha256"]==r["edition_sha256"])),None)
+                    if card is None:
                         return '{"ok":false,"error":"edition_unavailable"}'
                     result = {k:card[k] for k in ("id","title","body","source","edition_sha256")}
                     if card.get("companion"):
@@ -958,6 +1007,7 @@ class Runtime:
         if worker:worker.join(timeout=1)
         with self.lock:
             self.turns.clear()
+            self.language.clear()
             self.receipts.clear()
             self.journal_state.clear()
             self.preference_state.clear()
@@ -968,6 +1018,7 @@ class Runtime:
 def register(ctx, base):
     runtime = Runtime(base)
     ctx.register_rpc("panel",runtime.status)
+    ctx.register_rpc("language",runtime.switch_language)
     ctx.register_tool(name=NAME,toolset="evolution",schema=SCHEMA,handler=runtime.tool,check_fn=runtime.active)
     ctx.register_tool(name=journal.TOOL,toolset="evolution",schema=journal.SCHEMA,
                       handler=runtime.journal_tool,check_fn=runtime.journaling)

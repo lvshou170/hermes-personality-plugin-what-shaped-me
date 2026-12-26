@@ -477,6 +477,15 @@ def classify_mode(text, *, source="unknown"):
         return "explore"
     if any(word in text for word in ("方案", "实现", "部署", "排查", "修复", "测试", "配置", "继续搞", "怎么做", "执行", "检查", "写程序")):
         return "work"
+    if __package__:
+        from . import desktop_text, languages
+        # Shared Han words such as 探索 and 修正 have existing Chinese rules.
+        if languages.detect(text)=="zh":
+            return "chat"
+        if desktop_text.WORK.search(text):
+            return "work"
+        if desktop_text.EXPLORE.search(text):
+            return "explore"
     return "chat"
 
 

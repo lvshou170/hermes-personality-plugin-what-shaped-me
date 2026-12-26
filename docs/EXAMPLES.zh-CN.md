@@ -1,12 +1,12 @@
 # 一篇短文，两次判断
 
-[English](EXAMPLES.md) · [项目首页](../README.zh-CN.md) · [文档目录](INDEX.zh-CN.md)
+[人格插件-来路](../README.zh-CN.md) · [使用指南](INDEX.zh-CN.md) · [English](EXAMPLES.md) · [日本語](EXAMPLES.ja.md)
 
 请在空白的本机测试配置里使用 SDK 版。普通用户只需把每一段引用中的话发给助手。下面的 JSON 是给开发者核对的**工具参数**，请将占位符换成实际返回值。示例假定这是一个新话题，中途没有别人改写。四轮请分开发送。
 
 ## 第一轮，先读再记
 
-> 打开 way_wave。在同一轮新建一个叫 Wave 的兴趣话题，先记下“浪占据了画面的中心”，引用这次阅读的凭证。
+> 读读 way_wave，把第一眼看到的东西记在“浪和山”这条新日记里。我先注意到了浪。顺手把这次读到的原文也引上。
 
 先调用 `what_shaped_me_read`。
 
@@ -17,14 +17,14 @@
 把返回的 `source_ref` 填到 `<REF>`。后面的示例均调用 `what_shaped_me_journal`。
 
 ```json
-{"op":"start","fields_json":"{\"category\":\"interest\",\"title\":\"Wave\",\"thought\":\"The wave dominates.\",\"source_ref\":\"<REF>\"}"}
+{"op":"start","fields_json":"{\"category\":\"interest\",\"title\":\"浪和山\",\"thought\":\"最先抓住我目光的是浪。\",\"source_ref\":\"<REF>\"}"}
 ```
 
 保存返回的 `result.id`，下文用 `<ID>` 表示。待保存的结果需要等本轮正常结束。没有返回凭证时不要自己编造。
 
 ## 第二轮，提出反例
 
-> 找到 Wave 并读出最新版。补充一个反例，远处很小的富士山也能让整幅画面稳定下来。
+> 翻到“浪和山”的最新一页。补充一个反例，远处很小的富士山也能让整幅画面稳定下来。
 
 ```json
 {"op":"read","fields_json":"{\"id\":\"<ID>\"}"}
@@ -33,22 +33,24 @@
 先确认 `result.revision` 为 1。如果版本不同，按实测值重新判断这条改动是否仍然合适。
 
 ```json
-{"op":"revisit","fields_json":"{\"id\":\"<ID>\",\"base_revision\":1,\"effect\":\"challenges\",\"thought\":\"The small mountain anchors the scene.\"}"}
+{"op":"revisit","fields_json":"{\"id\":\"<ID>\",\"base_revision\":1,\"effect\":\"challenges\",\"thought\":\"远处的富士山那么小，却能稳住整幅画。\"}"}
 ```
 
 ## 第三轮，改写判断
 
-> 重新读取 Wave，把判断修订成“画面中物体的大小和它吸引注意力的程度可能不同”。保留旧证据。
+> 再读一遍“浪和山”。我想把看法改成“画得最大和最引人注意是两回事”。第一回的记录也留着。
 
 再次读取，确认当前版本为 2 后再提出一项修改。
 
 ```json
-{"op":"revise","fields_json":"{\"id\":\"<ID>\",\"base_revision\":2,\"thought\":\"Scale and attention can differ.\"}"}
+{"op":"revise","fields_json":"{\"id\":\"<ID>\",\"base_revision\":2,\"thought\":\"画得最大和最引人注意是两回事。\"}"}
 ```
 
 ## 第四轮，核对当初的依据
 
-> 回到第一版，核验那次引用的短文，先不返回正文。
+> 翻翻“浪和山”的三次记录，看看最早那句话有什么依据。再帮我核对一下，第一版引用的文章还对得上吗？
+
+这次想看改判经过，所以会用到 `trace` 和 `read`。如果只想核对出处，单独使用下面的 `source`，保留 `check_only=true`，跳过查看日记历史的步骤。
 
 ```json
 {"op":"trace","fields_json":"{\"id\":\"<ID>\",\"entry_revision\":1}"}

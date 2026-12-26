@@ -1,6 +1,6 @@
 # Data handling and deletion
 
-[简体中文](PRIVACY.zh-CN.md) · [Home](README.md) · [Documentation](docs/INDEX.md)
+[A Personality Plugin for Hermes Agent — What Shaped Me](README.md) · [Guides](docs/INDEX.md) · [简体中文](PRIVACY.zh-CN.md) · [日本語](PRIVACY.ja.md)
 
 Use a single local user per Hermes profile. Sessions in that profile share one journal. Other people with filesystem or account access may be able to read it. The plugin cannot identify different people using the same account.
 
@@ -12,7 +12,7 @@ Use a single local user per Hermes profile. Sessions in that profile share one j
 
 ## Controls
 
-“这轮不要记录” requests no recording this turn. “这轮不要回忆” limits prior journal recall. These are separate Chinese wording checks. They can miss paraphrases and do not govern host logs. For sensitive work, disable the plugin and restart the gateway before sharing information.
+“Do not record this turn.” restricts writing. “Do not recall my previous conversations.” restricts access to earlier entries. Both checks apply in [all three languages](docs/LANGUAGES.md) regardless of display preferences. They can miss paraphrases and cannot control host logs. The language cache holds modes in memory without message text. Disable the plugin and restart the gateway before sharing sensitive information.
 
 ## Where the journal lives
 

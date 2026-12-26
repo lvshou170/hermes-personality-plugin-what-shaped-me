@@ -101,6 +101,8 @@ def explicit_feedback(message):
     import re
     if type(message) is not str or len(message)>1024:
         return None
+    from .desktop_text import feedback
+    message=feedback(message)
     if message.startswith("成长反馈 {"):
         return message[len("成长反馈 "):]
     match=re.fullmatch(r"成长反馈[：: ]+ *(工作|聊天|探索)(?:时|中)?[，, ]*"
@@ -129,6 +131,8 @@ def future_request(message):
     import re
     if type(message) is not str or len(message)>80:
         return None
+    from .desktop_text import feedback
+    message=feedback(message,future=True)
     match=re.fullmatch(r"(?:以后|今后|从今以后)[，, ]*(工作|聊天|探索)(?:时|的时候)[，, ]*"
                        r"(我希望你|希望你|请你|请?改[为成回]|请别再|请不要再|不要再|别再|请)(.{1,16}?)[。！!]?",message)
     if not match:return None

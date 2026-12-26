@@ -1,6 +1,6 @@
 # 常见故障与已知限制
 
-[English](TROUBLESHOOTING.md) · [项目首页](../README.zh-CN.md) · [文档目录](INDEX.zh-CN.md)
+[人格插件-来路](../README.zh-CN.md) · [使用指南](INDEX.zh-CN.md) · [English](TROUBLESHOOTING.md) · [日本語](TROUBLESHOOTING.ja.md)
 
 先在遇到问题的**测试配置**里运行 `hermes --version` 和 `hermes plugins list`，记下插件版本和一个错误码。复现时请换成虚构文字。
 
@@ -21,6 +21,6 @@
 
 ## 已知限制
 
-发布测试使用 Windows 和模拟本机会话。宿主或模型可能跳过工具。六篇内置短文是中文，归因依赖规则，换一种语言可能得到不同结果。两种适配器分别存储，不会自动导入对方的数据。外部网页更新不会改变本地阅读回执。
+发布测试使用 Windows 和模拟本机会话。宿主或模型可能跳过工具。六篇内置短文支持中、英、日三种语言，归因依赖规则，换一种语言可能得到不同结果。两种适配器分别存储，不会自动导入对方的数据。外部网页更新不会改变本地阅读回执。
 
 [一般求助](../SUPPORT.zh-CN.md) · [私下报告安全问题](../SECURITY.zh-CN.md)

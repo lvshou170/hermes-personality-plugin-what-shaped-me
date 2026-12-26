@@ -1,6 +1,6 @@
 # MIT 许可中文说明
 
-[English](LICENSE-GUIDE.md) · [项目首页](../README.zh-CN.md) · [文档目录](INDEX.zh-CN.md)
+[人格插件-来路](../README.zh-CN.md) · [使用指南](INDEX.zh-CN.md) · [English](LICENSE-GUIDE.md) · [日本語](LICENSE-GUIDE.ja.md)
 
 完整的英文授权条款与版权声明在 [LICENSE](../LICENSE)。本页帮助阅读，正式许可请以英文原文为准。
 
